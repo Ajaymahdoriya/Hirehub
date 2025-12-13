@@ -18,7 +18,10 @@ import { shadesOfPurple } from '@clerk/themes'
       appearance={{
         baseTheme:shadesOfPurple
       }}
-      publishableKey={PUBLISHABLE_KEY}>
+      publishableKey={PUBLISHABLE_KEY}
+      afterSignOutUrl="/"
+      signInFallbackRedirectUrl="/"
+      signUpFallbackRedirectUrl="/onboarding">
         <App />
       </ClerkProvider>
     </StrictMode>,
