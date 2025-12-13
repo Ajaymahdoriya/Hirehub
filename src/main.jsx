@@ -20,7 +20,7 @@ import { shadesOfPurple } from '@clerk/themes'
       }}
       publishableKey={PUBLISHABLE_KEY}
       afterSignOutUrl="/"
-      signInFallbackRedirectUrl="/"
+      signInFallbackRedirectUrl="/onboarding"
       signUpFallbackRedirectUrl="/onboarding">
         <App />
       </ClerkProvider>

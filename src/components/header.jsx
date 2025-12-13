@@ -11,7 +11,7 @@ import { Heart } from 'lucide-react'
 
 export const Header = () => {
   const [showSignIn, setshowSignIn] = useState(false);
-  const { user } = useUser();
+  const { user, isLoaded, isSignedIn } = useUser(); 
   const [search, setSearch] = useSearchParams();
 
   useEffect(() => {
@@ -19,6 +19,15 @@ export const Header = () => {
       setshowSignIn(true);
     }
   }, [search])
+
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (isSignedIn && showSignIn) {
+      setshowSignIn(false);
+      setSearch({});
+    }
+  }, [isLoaded, isSignedIn, showSignIn, setSearch]);
 
 
   const handleOverLayClick = (e) => {
@@ -78,6 +87,7 @@ export const Header = () => {
       {showSignIn && <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-50'
         onClick={handleOverLayClick}>
         <SignIn
+           routing="virtual"
           signUpForceRedirectUrl='/onboarding'
           fallbackRedirectUrl='/onboarding'
         />
