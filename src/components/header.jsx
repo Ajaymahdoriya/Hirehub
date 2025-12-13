@@ -89,7 +89,7 @@ export const Header = () => {
         <SignIn
            routing="virtual"
           signUpForceRedirectUrl='/onboarding'
-          fallbackRedirectUrl='/onboarding'
+          signInForceRedirectUrl='/onboarding'
         />
       </div>}
     </>
