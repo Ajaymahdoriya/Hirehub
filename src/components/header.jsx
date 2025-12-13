@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from './ui/button'
-import { SignedIn, SignedOut, SignIn, UserButton, useUser } from '@clerk/clerk-react'
+import { SignedIn, SignedOut, SignIn, SignInButton, UserButton, useUser } from '@clerk/clerk-react'
 import { PenBox } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -11,7 +11,7 @@ import { Heart } from 'lucide-react'
 
 export const Header = () => {
   const [showSignIn, setshowSignIn] = useState(false);
-  const { user, isLoaded, isSignedIn } = useUser(); 
+  const { user } = useUser();
   const [search, setSearch] = useSearchParams();
 
   useEffect(() => {
@@ -19,15 +19,6 @@ export const Header = () => {
       setshowSignIn(true);
     }
   }, [search])
-
-
-  useEffect(() => {
-    if (!isLoaded) return;
-    if (isSignedIn && showSignIn) {
-      setshowSignIn(false);
-      setSearch({});
-    }
-  }, [isLoaded, isSignedIn, showSignIn, setSearch]);
 
 
   const handleOverLayClick = (e) => {
@@ -40,7 +31,7 @@ export const Header = () => {
     <>
       <nav className='py-4 flex justify-between items-center'>
         <Link>
-          <img src="/large.png" alt="logo image" className='h-32 w-52' />
+          <img src="/logo2.png" alt="logo image" className='h-32 w-52' />
         </Link>
 
         <div className='flex gap-8'>
@@ -87,9 +78,8 @@ export const Header = () => {
       {showSignIn && <div className='fixed inset-0 flex items-center justify-center bg-black bg-opacity-50'
         onClick={handleOverLayClick}>
         <SignIn
-           routing="virtual"
           signUpForceRedirectUrl='/onboarding'
-          signInForceRedirectUrl='/onboarding'
+          fallbackRedirectUrl='/onboarding'
         />
       </div>}
     </>
